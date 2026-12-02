@@ -7,6 +7,7 @@
 #include <filesystem>
 #include <fstream>
 #include <locale>
+#include <iterator>
 #include <sstream>
 #include <stdexcept>
 #include <string>
