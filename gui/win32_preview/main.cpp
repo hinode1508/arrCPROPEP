@@ -16,6 +16,7 @@
 namespace {
 constexpr int FirstPicker=100, PickerCount=10, ReloadId=120, ClearId=121;
 std::array<HWND,PickerCount> pickers{};
+std::array<HWND,PickerCount> massFields{};
 HWND databaseBox{}, statusBox{};
 std::vector<std::wstring> items;
 std::vector<std::wstring> foldedItems;
@@ -88,6 +89,7 @@ void filter_picker(HWND combo,const std::wstring& query,bool open) {
 }
 void clear_pickers() {
     for(HWND combo:pickers) filter_picker(combo,L"",false);
+    for(HWND field:massFields) if(field) SetWindowTextW(field,L"");
     const auto msg=std::to_wstring(items.size())+L" material names loaded";
     SetWindowTextW(statusBox,msg.c_str());
 }
@@ -135,43 +137,47 @@ void init(HWND w) {
     databaseBox=edit(w,default_database().c_str(),140,43,752);
     button(w,L"Reload",902,43,130,ReloadId,true);
 
-    group(w,L"Ingredients",16,84,1016,164);
+    group(w,L"Ingredients - material and mass (g)",16,84,1016,224);
     constexpr int x0=100, stride=184, width=174;
     for(int col=0;col<5;++col) {
         const auto heading=L"Component "+std::to_wstring(col+1);
         label(w,heading.c_str(),x0+col*stride,110,width);
     }
     label(w,L"Fuel",30,144,68);
-    label(w,L"Oxidizer",30,190,68);
+    label(w,L"Oxidizer",30,220,68);
     for(int i=0;i<PickerCount;++i) {
         const int row=i/5, col=i%5;
-        pickers[i]=control(w,L"COMBOBOX",L"",x0+col*stride,139+row*46,width,240,
+        pickers[i]=control(w,L"COMBOBOX",L"",x0+col*stride,139+row*76,width,240,
             CBS_DROPDOWN|CBS_AUTOHSCROLL|WS_TABSTOP|WS_VSCROLL,FirstPicker+i);
         SendMessageW(pickers[i],CB_SETDROPPEDWIDTH,350,0);
         SendMessageW(pickers[i],CB_LIMITTEXT,512,0);
+        const int x=x0+col*stride, y=169+row*76;
+        massFields[i]=edit(w,L"",x,y,width-27,24,ES_AUTOHSCROLL|ES_RIGHT);
+        SendMessageW(massFields[i],EM_SETLIMITTEXT,32,0);
+        label(w,L"g",x+width-21,y+2,20);
     }
-    group(w,L"Operating Conditions",16,264,480,196);
-    label(w,L"Temperature (K)",32,296,225);
-    EnableWindow(edit(w,L"",270,292,206),FALSE);
-    label(w,L"Chamber Pressure",32,333,225);
-    EnableWindow(edit(w,L"",270,329,206),FALSE);
-    label(w,L"Exhaust Pressure",32,370,225);
-    EnableWindow(edit(w,L"",270,366,206),FALSE);
-    button(w,L"Calculate",32,411,138);
+    group(w,L"Operating Conditions",16,324,480,196);
+    label(w,L"Temperature (K)",32,356,225);
+    EnableWindow(edit(w,L"",270,352,206),FALSE);
+    label(w,L"Chamber Pressure",32,393,225);
+    EnableWindow(edit(w,L"",270,389,206),FALSE);
+    label(w,L"Exhaust Pressure",32,430,225);
+    EnableWindow(edit(w,L"",270,426,206),FALSE);
+    button(w,L"Calculate",32,471,138);
 
-    group(w,L"Results",510,264,522,196);
+    group(w,L"Results",510,324,522,196);
     const wchar_t* resultLabels[]={L"Isp",L"C*",L"Density",L"Molecular Wt.",L"Chamber CP/CV",L"Chamber Temp."};
     for(int i=0;i<6;++i) {
-        const int x=530+(i/3)*245, y=295+(i%3)*35;
+        const int x=530+(i/3)*245, y=355+(i%3)*35;
         label(w,resultLabels[i],x,y,170);
         label(w,L"-",x+180,y,40);
     }
-    button(w,L"Display Results",530,411,160);
-    button(w,L"Display Graphs",710,411,170);
-    button(w,L"O/F Ratio Sweep",16,478,160);
-    button(w,L"Clear selections",186,478,160,ClearId,true);
-    label(w,L"Interface preview only - solver not connected",370,481,662);
-    statusBox=control(w,L"STATIC",L"",16,524,1016,26);
+    button(w,L"Display Results",530,471,160);
+    button(w,L"Display Graphs",710,471,170);
+    button(w,L"O/F Ratio Sweep",16,538,160);
+    button(w,L"Clear selections",186,538,160,ClearId,true);
+    label(w,L"Interface preview only - solver not connected",370,541,662);
+    statusBox=control(w,L"STATIC",L"",16,584,1016,26);
     reload_catalog();
 }
 LRESULT CALLBACK wndproc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
@@ -204,7 +210,7 @@ int WINAPI wWinMain(HINSTANCE h,HINSTANCE,LPWSTR,int show) {
     wc.hbrBackground=reinterpret_cast<HBRUSH>(COLOR_BTNFACE+1);
     if(!RegisterClassW(&wc))return 1;
     constexpr DWORD style=WS_OVERLAPPED|WS_CAPTION|WS_SYSMENU|WS_MINIMIZEBOX;
-    RECT r{0,0,1048,562};
+    RECT r{0,0,1048,622};
     AdjustWindowRect(&r,style,FALSE);
     HWND w=CreateWindowExW(0,wc.lpszClassName,L"arrCPROPEP - Formulation Preview",
         style,CW_USEDEFAULT,CW_USEDEFAULT,r.right-r.left,r.bottom-r.top,nullptr,nullptr,h,nullptr);
