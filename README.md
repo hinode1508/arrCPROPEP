@@ -6,7 +6,7 @@
 2. Double-click `Build_GUI.bat`.
 3. Double-click `Launch_GUI_Preview.bat`.
 
-The new GUI is a standalone read-only catalog interface, not a solver-integrated application. It has two rows of five independently searchable material dropdowns and loads names from `data/propellant.dat`. Type directly into a dropdown to filter case-insensitively; Reload loads the specified catalog again. Operating conditions, results and O/F Ratio Sweep are disabled placeholders.
+The new GUI is a standalone catalog and mass-entry interface preview, not a solver-integrated application. It has two rows of five independently searchable material dropdowns, each paired with an editable mass field in grams (display/input only), and loads names from `data/propellant.dat`. Type directly into a dropdown to filter case-insensitively; Reload loads the specified catalog again. Operating conditions, results and O/F Ratio Sweep are disabled placeholders.
 
 See [native GUI notes](gui/win32_preview/README.md). Generated build files are ignored. The existing solver and legacy desktop are retained; their original instructions follow.
 
