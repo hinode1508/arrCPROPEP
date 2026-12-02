@@ -1,5 +1,0 @@
-Linux GCC/CMake Release build: PASS
-Python 3.13 syntax compilation: PASS
-Native test: PASS — 4 modes, invalid-row recovery, repeatability, species normalization, unit conversion, legacy TP/HP/EQ temperature parity.
-GUI integration under Xvfb: PASS — grid expansion, CSV roundtrip, duplicate validation, unique run folders, real GUI batch and result/log display.
-Windows build/runtime, cancellation under load, large batch performance and independent numerical validation: NOT TESTED.

@@ -4,7 +4,7 @@ Two rows (Fuel and Oxidizer) with five editable dropdowns each, with a separate 
 
 ## Windows
 
-From the repository root, double-click `Build_GUI.bat`, then `Launch_GUI_Preview.bat`. CMake, g++ and mingw32-make are required. If the old generator cache causes errors, remove only `build/gui_preview`.
+From the repository root, double-click `Build_Windows.bat`, then `Launch_GUI.bat`. CMake, g++ and mingw32-make are required. If the old generator cache causes errors, remove only `build/gui_preview`.
 
 ## Manual checks
 

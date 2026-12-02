@@ -41,16 +41,6 @@ Each row is independent. `case_id` consists of ASCII letters, digits, period, hy
 
 Exit types: `pressure_atm`, `supersonic_area_ratio`, `subsonic_area_ratio`. The latter two are dimensionless. This preserves the upstream API; tests below cover pressure-specified exits only. Do not use the same file for input and output; outputs are overwritten. Blank and comment lines beginning with `#` are ignored. CSV uses one physical line per case and has a 16 KiB line limit.
 
-### Optional parameter table generator
-
-Python 3 standard library only. Edit `examples/grid.json` to define explicit variable lists and the row template. The script expands their Cartesian product without invoking the solver. Braced names in the template refer to the variables. Output file must not already exist.
-
-```sh
-python tools/expand_cases.py examples/grid.json generated.csv
-```
-
-Then substitute `generated.csv` for `examples/cases.csv` in the batch command. Input conditions and composition are always specified by the user; no automatic optimization or best-case selection is performed.
-
 ## Output
 
 - `results.csv`: long-format numeric output, one row per station per successful case (or one error row). Pressure in atm and bar, temperature in K, molar mass in g/mol, thermodynamic properties in original solver units, gamma (isentropic exponent), and applicable upstream performance fields. Performance fields are blank for TP/HP and chamber rows. Isp and Ivac are available both in m/s and s using g0=9.80665 m/s². Isp is the upstream quantity, not an independently computed sea-level thrust correction. Ivac is the upstream vacuum quantity.
@@ -65,4 +55,4 @@ Then substitute `generated.csv` for `examples/cases.csv` in the batch command. I
 python tests/test_batch.py build/bin/cpropep_batch build/bin/cpropep
 ```
 
-For Windows, use the `.exe` paths instead. Tested using Linux GCC/CMake with the actual upstream databases: four modes, row failure recovery, repeatability, species normalization, seconds conversion, and independent legacy CLI temperature parity for TP, HP, EQ (printed precision). FR ran directly through the core but was not compared with the legacy CLI; the original CLI FR branch reinitializes the input structure. The grid generator was also tested. No independent NASA CEA/ProPEP3 numerical validation, Windows build, large-batch benchmark, or area-ratio regression was performed. The underlying legacy numerical solver can fail or produce questionable output; review diagnostics and validate against known references before research use.
+For Windows, use the `.exe` paths instead. Tested using Linux GCC/CMake with the actual upstream databases: four modes, row failure recovery, repeatability, species normalization, seconds conversion, and independent legacy CLI temperature parity for TP, HP, EQ (printed precision). FR ran directly through the core but was not compared with the legacy CLI; the original CLI FR branch reinitializes the input structure. No independent NASA CEA/ProPEP3 numerical validation, Windows build, large-batch benchmark, or area-ratio regression was performed. The underlying legacy numerical solver can fail or produce questionable output; review diagnostics and validate against known references before research use.

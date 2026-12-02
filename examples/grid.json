@@ -1,7 +1,0 @@
-{
-  "variables": {"temperature": [2900, 3000, 3100], "pressure": [68.049]},
-  "template": {
-    "mode": "TP", "pressure_atm": "{pressure}", "temperature_K": "{temperature}",
-    "exit_type": "", "exit_value": "", "components": "600:6.2012:m;618:7.7632:m"
-  }
-}
