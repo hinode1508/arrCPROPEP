@@ -1,0 +1,2 @@
+C:\MinGW\bin\ar.exe qc libnum.a CMakeFiles/libnum.dir/src/general.c.obj CMakeFiles/libnum.dir/src/lu.c.obj CMakeFiles/libnum.dir/src/newton.c.obj CMakeFiles/libnum.dir/src/print.c.obj CMakeFiles/libnum.dir/src/ptfix.c.obj CMakeFiles/libnum.dir/src/rk4.c.obj CMakeFiles/libnum.dir/src/rkf.c.obj CMakeFiles/libnum.dir/src/sec.c.obj CMakeFiles/libnum.dir/src/simpson.c.obj CMakeFiles/libnum.dir/src/spline.c.obj CMakeFiles/libnum.dir/src/sysnewton.c.obj CMakeFiles/libnum.dir/src/test.c.obj CMakeFiles/libnum.dir/src/trapeze.c.obj
+C:\MinGW\bin\ranlib.exe libnum.a

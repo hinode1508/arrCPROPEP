@@ -1,0 +1,3 @@
+PASS: 4 modes, invalid-row recovery, repeatability, species normalization, unit conversion, legacy TP/HP/EQ temperature parity
+PASS: explicit parameter grid generator (3 TP cases)
+Platform: Linux GCC/CMake; actual bundled databases

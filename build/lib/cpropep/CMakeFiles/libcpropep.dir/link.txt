@@ -1,0 +1,2 @@
+C:\MinGW\bin\ar.exe qc libcpropep.a CMakeFiles/libcpropep.dir/src/derivative.c.obj CMakeFiles/libcpropep.dir/src/equilibrium.c.obj CMakeFiles/libcpropep.dir/src/load.c.obj CMakeFiles/libcpropep.dir/src/performance.c.obj CMakeFiles/libcpropep.dir/src/print.c.obj CMakeFiles/libcpropep.dir/src/thermo.c.obj
+C:\MinGW\bin\ranlib.exe libcpropep.a

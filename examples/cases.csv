@@ -1,0 +1,5 @@
+case_id,mode,pressure_atm,temperature_K,exit_type,exit_value,components
+reference_tp,TP,68.049,3000,,,600:6.2012:m;618:7.7632:m
+reference_hp,HP,68.049,,,,600:6.2012:m;618:7.7632:m
+reference_fr,FR,68.049,,pressure_atm,1,600:6.2012:m;618:7.7632:m
+reference_eq,EQ,68.049,,pressure_atm,1,600:6.2012:m;618:7.7632:m
