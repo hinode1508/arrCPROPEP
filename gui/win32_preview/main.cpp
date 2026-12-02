@@ -5,11 +5,13 @@
 #include <cwctype>
 #include <string>
 #include <vector>
+#include <filesystem>
+#include "material_catalog.hpp"
 
 namespace {
-constexpr int SearchId=100, ChoiceId=101, AddId=102, ClearId=103;
-HWND searchBox{}, choiceBox{}, amountBox{}, selectedBox{}, statusBox{};
-std::vector<std::wstring> items{L"Argon (Ar)",L"Helium (He)",L"Neon (Ne)",L"Nitrogen (N2)",L"Krypton (Kr)",L"Xenon (Xe)"};
+constexpr int SearchId=100, ChoiceId=101, AddId=102, ClearId=103, ReloadId=104;
+HWND searchBox{}, choiceBox{}, amountBox{}, selectedBox{}, statusBox{}, databaseBox{};
+std::vector<std::wstring> items;
 std::wstring read(HWND h) {
     std::wstring s(static_cast<size_t>(GetWindowTextLengthW(h))+1,L'\0');
     const int n=GetWindowTextW(h,s.data(),static_cast<int>(s.size()));
@@ -42,8 +44,44 @@ void refresh() {
     }
     const auto count=SendMessageW(choiceBox,CB_GETCOUNT,0,0);
     if(count>0) SendMessageW(choiceBox,CB_SETCURSEL,preserve<0?0:preserve,0);
-    const auto msg=std::to_wstring(count)+L" matching demonstration entries";
+    const auto msg=std::to_wstring(count)+L" / "+std::to_wstring(items.size())+L" matching catalog entries";
     SetWindowTextW(statusBox,msg.c_str());
+}
+std::filesystem::path default_database() {
+    namespace fs=std::filesystem;
+    std::error_code ec;
+    std::vector<fs::path> roots;
+    const auto cwd=fs::current_path(ec);
+    if(!ec) roots.push_back(cwd);
+    std::wstring exe(32768,L'\0');
+    const auto n=GetModuleFileNameW(nullptr,exe.data(),static_cast<DWORD>(exe.size()));
+    if(n>0 && n<exe.size()) {
+        exe.resize(n);
+        roots.push_back(fs::path(exe).parent_path());
+    }
+    for(auto root:roots) {
+        for(;;) {
+            const auto candidate=root/L"data"/L"propellant.dat";
+            if(fs::is_regular_file(candidate,ec)) return candidate;
+            const auto parent=root.parent_path();
+            if(parent==root || parent.empty()) break;
+            root=parent;
+        }
+    }
+    return fs::path(L"data")/L"propellant.dat";
+}
+void reload_catalog() {
+    try {
+        auto next=material_catalog::read_file(std::filesystem::path(read(databaseBox)));
+        items.swap(next);
+        SetWindowTextW(selectedBox,L"");
+        refresh();
+    } catch(const std::exception&) {
+        items.clear();
+        SetWindowTextW(selectedBox,L"");
+        refresh();
+        SetWindowTextW(statusBox,L"Database could not be loaded. Check the path or file format.");
+    }
 }
 void add() {
     if(SendMessageW(choiceBox,CB_GETCURSEL,0,0)==CB_ERR) return;
@@ -56,7 +94,7 @@ void add() {
 }
 void init(HWND w) {
     label(w,L"Executable",12,12,174); edit(w,L"",190,10,530); button(w,L"Browse",730,10,100);
-    label(w,L"Data directory",12,45,174); edit(w,L"",190,43,640);
+    label(w,L"Material database",12,45,174); databaseBox=edit(w,default_database().c_str(),190,43,530); button(w,L"Reload",730,43,100,ReloadId,true);
     label(w,L"New output directory",12,78,174); edit(w,L"",190,76,640);
     label(w,L"Manifest base directory",12,111,174); edit(w,L"",190,109,640);
     label(w,L"Timeout (s)",12,144,174); edit(w,L"",190,142,80);
@@ -83,12 +121,13 @@ void init(HWND w) {
     selectedBox=edit(w,L"",565,835,265,100,ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL|WS_VSCROLL);
     button(w,L"Save equilibrium deck",12,743,175); button(w,L"O/F Ratio Sweep",198,743,132);
     button(w,L"View output",341,743,140);
-    refresh();
+    reload_catalog();
 }
 LRESULT CALLBACK wndproc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
     switch(msg) {
     case WM_CREATE: init(w); return 0;
     case WM_COMMAND:
+        if(LOWORD(wp)==ReloadId&&HIWORD(wp)==BN_CLICKED){reload_catalog();return 0;}
         if(LOWORD(wp)==SearchId&&HIWORD(wp)==EN_CHANGE){refresh();return 0;}
         if(LOWORD(wp)==AddId&&HIWORD(wp)==BN_CLICKED){add();return 0;}
         if(LOWORD(wp)==ClearId&&HIWORD(wp)==BN_CLICKED){SetWindowTextW(selectedBox,L"");return 0;}
