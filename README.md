@@ -1,3 +1,17 @@
+# arrCPROPEP — Native GUI preview
+
+## Windows quick start
+
+1. Install CMake and MinGW-w64 with g++ and mingw32-make on PATH (MSYS2 UCRT64 is supported).
+2. Double-click `Build_GUI.bat`.
+3. Double-click `Launch_GUI_Preview.bat`.
+
+The new GUI is a standalone read-only catalog interface, not a solver-integrated application. It has two rows of five independently searchable material dropdowns and loads names from `data/propellant.dat`. Type directly into a dropdown to filter case-insensitively; Reload loads the specified catalog again. Operating conditions, results and O/F Ratio Sweep are disabled placeholders.
+
+See [native GUI notes](gui/win32_preview/README.md). Generated build files are ignored. The existing solver and legacy desktop are retained; their original instructions follow.
+
+---
+
 # CPROPEP Batch Desktop v0.3
 
 在 v0.2 原生 C 求解器與 CLI 上新增 Tkinter 桌面前端。核心、資料庫與原生 CSV schema 未修改，授權保留 GPLv2。原版 CLI 和 batch CLI 均保留。詳細求解器定義、資料庫格式、數值限制請見 `README_v0.2.md`。

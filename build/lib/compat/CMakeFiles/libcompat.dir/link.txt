@@ -1,2 +1,0 @@
-C:\MinGW\bin\ar.exe qc libcompat.a CMakeFiles/libcompat.dir/src/compat.c.obj CMakeFiles/libcompat.dir/src/getopt.c.obj CMakeFiles/libcompat.dir/src/strsep.c.obj
-C:\MinGW\bin\ranlib.exe libcompat.a

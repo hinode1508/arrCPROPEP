@@ -1,8 +1,0 @@
-
-=== row 1 reference_tp TP ===
-
-=== row 2 reference_hp HP ===
-
-=== row 3 reference_fr FR ===
-
-=== row 4 reference_eq EQ ===

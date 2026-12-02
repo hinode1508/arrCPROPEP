@@ -1,29 +1,19 @@
 # arrCPROPEP Win32 GUI preview
 
-This isolated frontend prototype follows the main window arrangement of arrCEA's `src/gui.cpp`. It does not replace the existing Python desktop or execute a solver. Controls for computation, file handling and sweeps are disabled. The O/F Ratio Sweep caption is a visual change only.
+Two rows (Fuel and Oxidizer) with five editable dropdowns each. All ten independently filter material names by case-insensitive substring as text is entered. The catalog is read from `data/propellant.dat` or the selected compatible ASCII file. Reload clears selections; failure clears the catalog and reports an error. No solver is connected; calculation and sweep controls are disabled.
 
-The species picker supports case-insensitive substring search, dropdown selection, and an editable amount field with a local display-only list. It loads material names from the repository's `data/propellant.dat` at startup, searching the working directory and executable directory ancestors. Set the Material database field to another compatible ASCII catalog and click Reload. Comment lines are skipped and continuation lines are joined. The dropdown is display-only; no solver identifiers or calculation parameters are generated. No physical calculation, input deck generation, or automated batch execution is included.
+## Windows
 
-## Build on Windows
-
-From the repository root, with a C++17-capable Windows compiler and CMake:
-
-```powershell
-cmake -S gui/win32_preview -B build/gui_preview
-cmake --build build/gui_preview --config Release
-```
-
-Run `build/gui_preview/Release/arrCPROPEP_frontend_preview.exe` for a multi-config generator, or `build/gui_preview/arrCPROPEP_frontend_preview.exe` for a single-config generator. The preview does not modify the existing build configuration or solver.
+From the repository root, double-click `Build_GUI.bat`, then `Launch_GUI_Preview.bat`. CMake, g++ and mingw32-make are required. If the old generator cache causes errors, remove only `build/gui_preview`.
 
 ## Manual checks
 
-- Type a material name in either letter case in the search field: matching catalog entries appear (use a name present in your database).
-- Type an unmatched string: the dropdown is empty and Add selection does nothing.
-- Clear the search: all loaded entries return.
-- Choose an entry, enter a display amount and click Add selection: the list updates. Clear empties it.
-- Verify the application title and the O/F Ratio Sweep button caption.
+- All ten fields start empty. Open any dropdown to see the catalog.
+- Type a substring of a catalog name: only matching entries should appear. Clear the query to restore the list.
+- Select an item and confirm the other nine fields remain unchanged.
+- Reload a valid or invalid catalog and verify the status.
 
-Windows compilation and interactive checks have not been performed in this delivery.
+Windows compilation and interactive tests have not been performed.
 
 ## Catalog parser tests
 
