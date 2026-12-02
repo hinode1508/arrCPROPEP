@@ -12,9 +12,10 @@
 #include <string>
 #include <vector>
 #include "material_catalog.hpp"
+#include "sweep_window.hpp"
 
 namespace {
-constexpr int FirstPicker=100, PickerCount=10, ReloadId=120, ClearId=121;
+constexpr int FirstPicker=100, PickerCount=10, ReloadId=120, ClearId=121, SweepId=122;
 std::array<HWND,PickerCount> pickers{};
 std::array<HWND,PickerCount> massFields{};
 HWND databaseBox{}, statusBox{};
@@ -174,7 +175,7 @@ void init(HWND w) {
     }
     button(w,L"Display Results",530,471,160);
     button(w,L"Display Graphs",710,471,170);
-    button(w,L"O/F Ratio Sweep",16,538,160);
+    button(w,L"O/F Ratio Sweep",16,538,160,SweepId,true);
     button(w,L"Clear selections",186,538,160,ClearId,true);
     label(w,L"Interface preview only - solver not connected",370,541,662);
     statusBox=control(w,L"STATIC",L"",16,584,1016,26);
@@ -185,6 +186,7 @@ LRESULT CALLBACK wndproc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
     case WM_CREATE: init(w); return 0;
     case WM_COMMAND: {
         const int id=LOWORD(wp), event=HIWORD(wp);
+        if(id==SweepId&&event==BN_CLICKED){open_sweep_window(w);return 0;}
         if(id==ReloadId&&event==BN_CLICKED){reload_catalog();return 0;}
         if(id==ClearId&&event==BN_CLICKED){clear_pickers();return 0;}
         if(id>=FirstPicker&&id<FirstPicker+PickerCount&&!refreshing) {
